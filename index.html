@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Title includes the requested "WELCOME" message --><title>WELCOME | Modern Property, Auto & iPhone Sales</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom colors and use Inter font --><script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#3b82f6', // Tailwind blue-500
+                        'primary-accent': '#f59e0b', // Tailwind amber-500 for attention
+                        'dark-bg': '#0f172a', // Tailwind slate-900
+                        'dark-card': '#1e293b', // Tailwind slate-800
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for professional look */
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- ANIMATED BACKGROUND STYLES --- */
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .animated-bg {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #1e293b);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite; 
+        }
+    </style>
+</head>
+<!-- Apply the custom class to the body tag --><body class="animated-bg text-white font-sans antialiased">
+
+    <!-- Header & Navigation --><header class="bg-dark-card shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-primary-accent">
+                Property, Auto & Phones
+            </h1>
+            <!-- Contact Button in Header --><a href="#contact" class="bg-primary-blue hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-300">
+                Contact Us
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section --><section class="text-center py-20 bg-dark-bg border-b border-slate-700">
+        <div class="max-w-4xl mx-auto px-4">
+            <!-- Prominent Welcome Message --><h2 class="text-5xl sm:text-7xl font-black mb-4 leading-tight text-primary-blue">
+                WELCOME
+            </h2>
+            <p class="text-xl sm:text-2xl text-slate-300 mb-8">
+                Your destination for premium cars, desirable homes, and new electronics.
+            </p>
+            <a href="#listings" class="inline-block bg-primary-accent hover:bg-amber-600 text-dark-bg font-bold text-lg py-3 px-8 rounded-full shadow-2xl transition duration-300 transform hover:scale-105">
+                Explore Listings
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Content: Listings & Search/Filter --><main id="listings" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+        <!-- --- SEARCH AND FILTER BAR --- --><section class="bg-dark-card rounded-xl mb-16 shadow-xl p-6 sm:p-8">
+            <h3 class="text-2xl font-bold text-center mb-4 text-white">Find Your Asset</h3>
+            <div class="mb-6">
+                <input type="text" id="search-input" onkeyup="filterListings()" placeholder="Search phones, cars, or houses by title or description..." 
+                    class="w-full p-4 bg-slate-700 text-white rounded-lg border border-slate-600 focus:outline-none focus:border-primary-accent transition duration-300">
+            </div>
+            <div id="filter-buttons" class="flex flex-wrap justify-center gap-3 sm:gap-4">
+                <button onclick="setFilter('all')" class="filter-btn text-sm sm:text-base bg-primary-accent text-dark-bg font-semibold py-2 px-4 sm:px-6 rounded-full transition duration-300 shadow-md data-[active='true']:ring-2 data-[active='true']:ring-primary-blue" data-category="all" data-active="true">All Listings</button>
+                <button onclick="setFilter('phone')" class="filter-btn text-sm sm:text-base bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-4 sm:px-6 rounded-full transition duration-300 shadow-md data-[active='true']:bg-primary-accent data-[active='true']:text-dark-bg data-[active='true']:ring-2 data-[active='true']:ring-primary-blue" data-category="phone" data-active="false">iPhones</button>
+                <button onclick="setFilter('car')" class="filter-btn text-sm sm:text-base bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-4 sm:px-6 rounded-full transition duration-300 shadow-md data-[active='true']:bg-primary-accent data-[active='true']:text-dark-bg data-[active='true']:ring-2 data-[active='true']:ring-primary-blue" data-category="car" data-active="false">Cars</button>
+                <button onclick="setFilter('house')" class="filter-btn text-sm sm:text-base bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-4 sm:px-6 rounded-full transition duration-300 shadow-md data-[active='true']:bg-primary-accent data-[active='true']:text-dark-bg data-[active='true']:ring-2 data-[active='true']:ring-primary-blue" data-category="house" data-active="false">Houses</button>
+            </div>
+        </section>
+
+        <!-- --- IPHONES Section --- --><section id="phone-listings" class="mb-16">
+            <h3 class="text-4xl font-bold text-center mb-10 text-primary-accent border-b-2 border-primary-accent pb-2">
+                Apple iPhones
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- iPhone Card 1 --><div class="listing-card bg-dark-card rounded-xl overflow-hidden card-shadow" data-category="phone" data-search-term="iphone 15 pro max new sealed black titanium 256gb">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Iphone_15_Pro_Max_-_Natural_Titanium.jpg/640px-Iphone_15_Pro_Max_-_Natural_Titanium.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/cbd5e1?text=iPhone+Image+Fallback';" alt="iPhone 15 Pro Max" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="text-2xl font-semibold text-white mb-2">iPhone 15 Pro Max (256GB)</h4>
+                        <p class="text-primary-blue font-bold text-xl mb-4">$1,500</p>
+                        <p class="text-slate-400 text-sm mb-4">Brand new, sealed in box. Natural Titanium finish. Unlocked.</p>
+                        <!-- New CTA for iPhone section --><p class="text-primary-accent font-semibold text-center mb-4 text-sm">Want **many assets** (bulk)? Message us!</p>
+                        <a href="#contact" class="w-full block text-center bg-primary-blue hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition duration-300">
+                            Message on WhatsApp/Insta
+                        </a>
+                    </div>
+                </div>
+                <!-- iPhone Card 2 (UPDATED IMAGE) --><div class="listing-card bg-dark-card rounded-xl overflow-hidden card-shadow" data-category="phone" data-search-term="iphone 14 excellent condition blue 128gb">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Iphone_14_Pro_Max_-_Deep_Purple.jpg/640px-Iphone_14_Pro_Max_-_Deep_Purple.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/cbd5e1?text=iPhone+Image+Fallback';" alt="iPhone 14" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="text-2xl font-semibold text-white mb-2">iPhone 14 (128GB)</h4>
+                        <p class="text-primary-blue font-bold text-xl mb-4">$750</p>
+                        <p class="text-slate-400 text-sm mb-4">Excellent condition, gently used. Midnight Blue color.</p>
+                        <!-- New CTA for iPhone section --><p class="text-primary-accent font-semibold text-center mb-4 text-sm">Want **many assets** (bulk)? Message us!</p>
+                        <a href="#contact" class="w-full block text-center bg-primary-blue hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition duration-300">
+                            Message on WhatsApp/Insta
+                        </a>
+                    </div>
+                </div>
+                <!-- iPhone Card 3 (UPDATED IMAGE) --><div class="listing-card bg-dark-card rounded-xl overflow-hidden card-shadow" data-category="phone" data-search-term="iphone 13 64gb silver used good condition">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Apple_iPhone_13_Pro_Max_Sierra_Blue_on_white_background.png/640px-Apple_iPhone_13_Pro_Max_Sierra_Blue_on_white_background.png" onerror="this.src='https://placehold.co/600x400/1e293b/cbd5e1?text=iPhone+Image+Fallback';" alt="iPhone 13" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="text-2xl font-semibold text-white mb-2">iPhone 13 (64GB)</h4>
+                        <p class="text-primary-blue font-bold text-xl mb-4">$500</p>
+                        <p class="text-slate-400 text-sm mb-4">Used, good battery health. Perfect entry-level iPhone.</p>
+                        <!-- New CTA for iPhone section --><p class="text-primary-accent font-semibold text-center mb-4 text-sm">Want **many assets** (bulk)? Message us!</p>
+                        <a href="#contact" class="w-full block text-center bg-primary-blue hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition duration-300">
+                            Message on WhatsApp/Insta
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- --- CARS Section --- --><section id="car-listings" class="mb-16">
+            <h3 class="text-4xl font-bold text-center mb-10 text-primary-accent border-b-2 border-primary-accent pb-2">
+                Luxury Vehicles
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Car Card 1 --><div class="listing-card bg-dark-card rounded-xl overflow-hidden card-shadow" data-category="car" data-search-term="luxury sedan 2024 high performance sleek safety features">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/13833800207567705118" onerror="this.src='https://placehold.co/600x400/1e293b/cbd5e1?text=Vehicle+Image+Fallback';" alt="Luxury Sedan" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="text-2xl font-semibold text-white mb-2">Luxury Sedan 2024</h4>
+                        <p class="text-primary-blue font-bold text-xl mb-4">$55,000</p>
+                        <p class="text-slate-400 text-sm mb-4">A sleek, high-performance vehicle with all the latest safety features.</p>
+                        <button class="w-full bg-primary-blue hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition duration-300">
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Car Card 2: Range Rover 2024 (UPDATED IMAGE) --><div class="listing-card bg-dark-card rounded-xl overflow-hidden card-shadow" data-category="car" data-search-term="range rover 2024 new luxury suv low mileage export">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/2022_Range_Rover_P530_V8_SWB_Automatic_4.4.jpg/640px-2022_Range_Rover_P530_V8_SWB_Automatic_4.4.jpg" 
+                         onerror="this.src='https://placehold.co/600x400/1e293b/cbd5e1?text=Range+Rover+2024+Fallback';" 
+                         alt="Range Rover 2024 Model" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="text-2xl font-semibold text-white mb-2">Range Rover 2024 (New)</h4>
+                        <p class="text-primary-blue font-bold text-xl mb-4">$115,000</p>
+                        <p class="text-slate-400 text-sm mb-4">The ultimate luxury SUV. Low mileage, fully serviced and ready for export.</p>
+                        <button class="w-full bg-primary-blue hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition duration-300">
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Car Card 3 (UPDATED IMAGE) --><div class="listing-card bg-dark-card rounded-xl overflow-hidden card-shadow" data-category="car" data-search-term="sports coupe high-performance limited edition speed luxury">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/2016_Porsche_911_Carrera_S_%28991.2%29_coupe_%282016-03-22%29_01.jpg/640px-2016_Porsche_911_Carrera_S_%28991.2%29_coupe_%282016-03-22%29_01.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/cbd5e1?text=Vehicle+Image+Fallback';" alt="Sports Coupe" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="text-2xl font-semibold text-white mb-2">High-Performance Coupe</h4>
+                        <p class="text-primary-blue font-bold text-xl mb-4">$92,000</p>
+                        <p class="text-slate-400 text-sm mb-4">Experience true speed and luxury in this limited edition model.</p>
+                        <button class="w-full bg-primary-blue hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition duration-300">
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- HOUSES Section --- --><section id="house-listings" class="mt-20">
+            <h3 class="text-4xl font-bold text-center mb-10 text-primary-accent border-b-2 border-primary-accent pb-2">
+                Prime Real Estate
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- House Card 1 - Modern Villa --><div class="listing-card bg-dark-card rounded-xl overflow-hidden card-shadow" data-category="house" data-search-term="modern seaside villa kigali kimihurura 4 beds 3 baths infinity pool ocean view">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/12948508237966045324" 
+                         onerror="this.src='https://placehold.co/600x400/1e293b/cbd5e1?text=Kigali+Luxury+Villa+Fallback';" 
+                         alt="Modern Villa in Kigali" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="text-2xl font-semibold text-white mb-2">Modern Seaside Villa</h4>
+                        <p class="text-primary-blue font-bold text-xl mb-4">$1,200,000</p>
+                        <ul class="text-slate-400 text-sm mb-4 space-y-1">
+                            <li><span class="font-bold text-white">Location: Kigali, Kimihurura</span></li>
+                            <li>4 Beds, 3 Baths</li>
+                            <li>Infinity Pool & Ocean View</li>
+                            <li>250 sq/m Living Area</li>
+                        </ul>
+                        <button class="w-full bg-primary-blue hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition duration-300">
+                            Schedule Viewing
+                        </button>
+                    </div>
+                </div>
+
+                <!-- House Card 2 - City Penthouse --><div class="listing-card bg-dark-card rounded-xl overflow-hidden card-shadow" data-category="house" data-search-term="city center penthouse kigali kimihurura 2 beds 2 baths rooftop terrace">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/12061483162601932356" onerror="this.src='https://placehold.co/600x400/1e293b/cbd5e1?text=Property+Image+Fallback';" alt="City Center Apartment" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="text-2xl font-semibold text-white mb-2">City Center Penthouse</h4>
+                        <p class="text-primary-blue font-bold text-xl mb-4">$450,000</p>
+                        <ul class="text-slate-400 text-sm mb-4 space-y-1">
+                            <li><span class="font-bold text-white">Location: Kigali, Kimihurura</span></li>
+                            <li>2 Beds, 2 Baths</li>
+                            <li>Rooftop Terrace Access</li>
+                            <li>High-end finishes</li>
+                        </ul>
+                        <button class="w-full bg-primary-blue hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition duration-300">
+                            Schedule Viewing
+                        </button>
+                    </div>
+                </div>
+
+                <!-- House Card 3 - Suburban Home (UPDATED IMAGE) --><div class="listing-card bg-dark-card rounded-xl overflow-hidden card-shadow" data-category="house" data-search-term="suburban family home kigali kimihurura 5 beds 4 baths large garden garage residential area">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Suburban_house_with_new_addition.jpg/640px-Suburban_house_with_new_addition.jpg" onerror="this.src='https://placehold.co/600x400/1e293b/cbd5e1?text=Property+Image+Fallback';" alt="Suburban Family Home" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="text-2xl font-semibold text-white mb-2">Suburban Family Home</h4>
+                        <p class="text-primary-blue font-bold text-xl mb-4">$850,000</p>
+                        <ul class="text-slate-400 text-sm mb-4 space-y-1">
+                            <li><span class="font-bold text-white">Location: Kigali, Kimihurura</span></li>
+                            <li>5 Beds, 4 Baths</li>
+                            <li>Large Garden & Two-car Garage</li>
+                            <li>Prime Residential Area</li>
+                        </ul>
+                        <button class="w-full bg-primary-blue hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition duration-300">
+                            Schedule Viewing
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Contact Section (Crucial) --><section id="contact" class="bg-primary-accent text-dark-bg py-12">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h3 class="text-3xl font-bold mb-4">Ready to Find Your Next Asset?</h3>
+            <p class="text-lg mb-6">
+                Contact us directly for personalized assistance with your purchase, especially for **bulk orders or many assets**.
+            </p>
+            <!-- Contact Box: Restructured to include phone and Instagram --><div class="p-6 bg-white rounded-xl inline-flex flex-col space-y-4 shadow-2xl">
+                
+                <!-- Phone/WhatsApp --><p class="text-2xl sm:text-3xl font-extrabold text-dark-bg">
+                    <span class="mr-2">📞</span> Call or WhatsApp: 
+                    <a href="tel:0794436028" class="text-primary-blue hover:text-blue-700 transition duration-300 underline">0794436028</a>
+                </p>
+
+                <!-- Instagram Link --><p class="text-xl sm:text-2xl font-extrabold text-dark-bg border-t border-slate-200 pt-4 mt-4">
+                    <!-- Inline SVG for Instagram Icon --><svg xmlns="http://www.w3.org/2000/svg" class="inline-block h-6 w-6 mr-1 align-text-bottom text-primary-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 0 1 12.63 8 4 4 0 0 1 8 11.37A4 4 0 0 1 11.37 16 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                    Follow on Instagram: 
+                    <a href="https://instagram.com/k_e_n_n_n_y.10" target="_blank" class="text-primary-blue hover:text-blue-700 transition duration-300 underline">k\_e\_n\_n\_n\_y.10</a>
+                </p>
+            </div>
+            <p class="mt-6 text-sm">We look forward to hearing from you!</p>
+        </div>
+    </section>
+
+    <!-- Footer --><footer class="bg-dark-card py-6 border-t border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-400 text-sm">
+            <p class="mb-2">&copy; 2025 Property & Auto Sales. All rights reserved.</p>
+            <!-- Connectivity Status Section --><div class="mt-4 pt-4 border-t border-slate-700">
+                <p class="text-xs text-slate-500">
+                    <span class="font-bold text-primary-accent">Connectivity Status:</span> 
+                    <span class="text-green-400 font-semibold">Online</span> | 
+                    Default Web Ports: <span class="text-white">80 (HTTP)</span> and <span class="text-white">443 (HTTPS)</span>.
+                </p>
+                <p class="text-xs text-slate-500 mt-1">
+                    This static site runs on standard, system-managed ports. No custom server configuration needed.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript for Filtering Logic --><script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        const searchInput = document.getElementById('search-input');
+        const listingCards = document.querySelectorAll('.listing-card');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        let activeFilter = 'all';
+
+        // --- LISTING FILTERING LOGIC ---
+
+        /** Sets the active filter category and triggers listing updates. */
+        function setFilter(category) {
+            activeFilter = category;
+            
+            // Update button active state
+            filterBtns.forEach(btn => {
+                const isActive = btn.getAttribute('data-category') === category;
+                btn.setAttribute('data-active', isActive);
+                if (isActive) {
+                    btn.classList.remove('bg-slate-700', 'hover:bg-slate-600');
+                    btn.classList.add('bg-primary-accent', 'text-dark-bg');
+                } else {
+                    btn.classList.add('bg-slate-700', 'hover:bg-slate-600');
+                    btn.classList.remove('bg-primary-accent', 'text-dark-bg');
+                }
+            });
+
+            // Re-run the main filtering function
+            filterListings();
+        }
+
+        /** Filters listings based on the active category and search term. */
+        function filterListings() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+
+            listingCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const cardSearchTerm = card.getAttribute('data-search-term');
+                
+                // 1. Check Category Filter
+                const categoryMatch = activeFilter === 'all' || cardCategory === activeFilter;
+
+                // 2. Check Search Term
+                const textMatch = !searchTerm || 
+                                  cardSearchTerm.includes(searchTerm) || 
+                                  card.querySelector('h4').textContent.toLowerCase().includes(searchTerm);
+
+                // Show or Hide
+                if (categoryMatch && textMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Initialize filter on load
+        window.onload = function() {
+            setFilter('all');
+        };
+    </script>
+</body>
+</html> 
+Initial upload
